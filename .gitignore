@@ -1,0 +1,37 @@
+# Compiled binaries & build directories
+/bin/
+/tmp/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+build-errors.log
+
+# Environment & secrets (contains DB credentials)
+.env
+.envrc
+*.local
+
+# Go test & coverage files
+*.test
+*.out
+coverage.txt
+
+# Dependency directories (uncomment if you don't vendor)
+# vendor/
+
+# Air live-reload temporary files
+.air.toml.bak
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE & editor folders
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
