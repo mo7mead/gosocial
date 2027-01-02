@@ -12,7 +12,7 @@ func (app *application) healthChackHandler(w http.ResponseWriter, r *http.Reques
 	}
 	if err :=  writeJSON(w, http.StatusOK, data); err != nil {
 		// error 
-		writeJSONError(w, http.StatusInternalServerError , err.Error())
+		app.internalserverError(w, r, err)
 	}
 
 }

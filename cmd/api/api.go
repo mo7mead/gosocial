@@ -12,37 +12,36 @@ import (
 
 type application struct {
 	config config
-	store store.Storage
-	
+	store  store.Storage
 }
 
 type config struct {
 	addr string
 	db   dbConfig
-	env string 
-	
-
+	env  string
 }
 
 type dbConfig struct {
-	addr string 
-	maxOpenConns int 
-	maxIdleConns int 
-	maxIdleTime string  
-
+	addr         string
+	maxOpenConns int
+	maxIdleConns int
+	maxIdleTime  string
 }
 
 func (app *application) Mount() http.Handler {
-
 
 	r := chi.NewRouter()
 	r.Use(middleware.RequestID)
 	r.Use(middleware.Recoverer)
 	r.Use(middleware.Logger)
-	
 
 	r.Route("/v1", func(r chi.Router) {
 		r.Get("/health", app.healthChackHandler)
+
+		r.Route("/posts", func(r chi.Router) {
+        r.Post("/", app.createPostHandler)
+        r.Get("/{postID}", app.getPostHandler)
+    })
 	})
 
 	return r
